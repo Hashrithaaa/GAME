@@ -64,3 +64,75 @@ function radio() {
   tune(state.freq);
   place(win.radio, win.radio.offsetLeft, win.radio.offsetTop);
 }
+
+// Two short, damped impacts simulate a mechanical mouse switch.
+(function installClickSounds() {
+  const key = "lowTideClicks";
+  let enabled = true;
+  try { enabled = localStorage.getItem(key) !== "off"; } catch {}
+  const toggle = document.createElement("button");
+  toggle.id = "clickSounds";
+  toggle.style.cssText = "padding:4px 7px;flex:none";
+  document.querySelector("#tray").before(toggle);
+
+  function display() {
+    toggle.title = enabled ? "Mute click sounds" : "Enable click sounds";
+    toggle.setAttribute("aria-label", "Click sounds");
+    toggle.setAttribute("aria-pressed", String(enabled));
+    toggle.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#393262" d="M1 6h4l5-4v14l-5-4H1z"/>' +
+      (enabled ? '<path d="M12 6q3 3 0 6M14 3q6 6 0 12" stroke="#584098" fill="none" stroke-width="1.6"/>' :
+      '<path d="M12 6l5 6m0-6-5 6" stroke="#ad3149" stroke-width="2"/>') + '</svg>';
+  }
+  display();
+
+  function tick() {
+    if (!enabled || !window.AudioContext) return;
+    try {
+      const ctx = audioCtx ??= new AudioContext();
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      const rate = ctx.sampleRate;
+      const sample = ctx.createBuffer(1, Math.ceil(rate * 0.046), rate);
+      const data = sample.getChannelData(0);
+      for (const [delay, hz, level] of [[0, 1660, 0.12], [0.013, 930, 0.075]]) {
+        const start = Math.floor(rate * delay);
+        for (let i = start; i < data.length; i++) {
+          const t = (i - start) / rate;
+          const impact = (Math.random() * 2 - 1) * Math.exp(-950 * t);
+          const body = Math.sin(2 * Math.PI * hz * t) * Math.exp(-240 * t);
+          data[i] += level * (impact + 0.67 * body);
+        }
+      }
+      const sound = ctx.createBufferSource();
+      sound.buffer = sample;
+      sound.playbackRate.value = 0.96 + Math.random() * 0.08;
+      sound.connect(ctx.destination);
+      sound.start();
+    } catch { /* The desktop also works without audio. */ }
+  }
+  toggle.onclick = () => {
+    enabled = !enabled;
+    try { localStorage.setItem(key, enabled ? "on" : "off"); } catch {}
+    display();
+    tick();
+  };
+  function bind(doc) {
+    if (!doc) return;
+    doc.addEventListener("pointerdown", press, true);
+    doc.addEventListener("click", keyboard, true);
+  }
+  function press(e) {
+    if (e.button === 0 && !toggle.contains(e.target)) tick();
+  }
+  function keyboard(e) {
+    if (e.detail === 0 && e.isTrusted && !toggle.contains(e.target)) tick();
+  }
+  bind(document);
+  function connectBooklet() {
+    const frame = document.querySelector("#records iframe");
+    bind(frame.contentDocument);
+    frame.addEventListener("load", () => bind(frame.contentDocument));
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", connectBooklet, {once:true});
+  } else connectBooklet();
+})();
