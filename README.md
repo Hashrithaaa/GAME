@@ -2,15 +2,32 @@
 
 Explore Nell Vale’s laptop, restore photographs, and compare the clues with the case files beside the desktop. All people, places, and records are fictional.
 
+## Play on GitHub
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Hashrithaaa/GAME?ref=main)
+
+1. Sign in to GitHub, click the badge, then select **Create codespace**.
+2. Wait for setup. The container supplies Node.js 22 and npm, installs the locked project, runs tests and starts the game.
+3. If the game does not open automatically, open the **Ports** tab in Codespaces and click the globe beside **3000 · Play Low Tide**. Keep the port private.
+
+Use a modern browser with JavaScript, Canvas, Web Audio and local storage. Codespaces requires internet access and available Codespaces usage. Stop the codespace when finished to conserve compute time. Reopen the same codespace in the same browser to keep your save.
+
+If startup fails, check the terminal with `cat /tmp/low-tide.log`. Run `npm start` if the server has stopped. For an existing codespace created before these settings, use **Codespaces: Rebuild Container** after updating the checkout.
+
 ## Run locally
 
-Use Node.js 20 or newer. No dependencies or build step are required.
+Install [Node.js](https://nodejs.org/) 20 or newer with npm. Version 22 matches Codespaces. Git is optional if you download and extract the [source ZIP](https://github.com/Hashrithaaa/GAME/archive/refs/heads/main.zip). The game uses built-in Node modules and browser APIs. No database, environment file, API keys, or additional packages are required.
 
 ```sh
+git clone https://github.com/Hashrithaaa/GAME.git
+cd GAME
+npm ci
 npm start
 ```
 
-Open http://127.0.0.1:3000 in a browser. Set PORT to choose a different port. To run the automated checks, use `npm test`.
+If you downloaded the ZIP, open a terminal in the extracted folder containing package.json and start at `npm ci`. With nvm installed, `nvm use` selects the version in .nvmrc if available.
+
+Open [the game](http://127.0.0.1:3000). Keep the terminal open while playing and press Ctrl+C to stop. PORT defaults to 3000. Run `npm test` for the automated checks. GitHub Actions also tests the game and both pages on pushes and pull requests.
 
 ## Project layout
 

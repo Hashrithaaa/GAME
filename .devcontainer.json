@@ -1,0 +1,11 @@
+{
+  "name": "Low Tide",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5.2.7-22-bookworm",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Play Low Tide", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "npm ci --no-audit --no-fund && npm test",
+  "postStartCommand": "nohup npm start >/tmp/low-tide.log 2>&1 </dev/null &"
+}
+
