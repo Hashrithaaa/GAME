@@ -1,0 +1,169 @@
+#studio {
+  width: min(880px, 97vw);
+  max-width: 97vw;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 5px;
+  background: #dedbec;
+  color: #231f37;
+  border: 2px outset white;
+  box-shadow: 7px 8px #16102e80;
+}
+
+#studio::backdrop {
+  background: #100d2bad;
+}
+#studio header {
+  cursor: default;
+  background: linear-gradient(90deg, #39268b, #a560ca);
+}
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 225px;
+  gap: 10px;
+  padding: 10px 6px 6px;
+}
+
+#frame {
+  position: relative;
+  box-shadow: 0 0 0 3px #393352;
+  margin: 3px;
+}
+
+#preview {
+  width: 100%;
+  display: block;
+}
+
+.hole {
+  position: absolute;
+  padding: 0;
+  color: #fff;
+  border: 2px dashed #ffdf9f;
+  background: repeating-linear-gradient(
+    135deg,
+    #29263f 0 5px,
+    #353253 5px 10px
+  );
+  box-shadow: none;
+  font: bold 16px monospace;
+}
+
+.hole:hover,
+.hole.over {
+  background: #7455a9;
+  border-color: white;
+}
+
+#strip {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.piece {
+  width: 19%;
+  padding: 4px;
+  cursor: grab;
+}
+.piece canvas {
+  width: 100%;
+  display: block;
+}
+.piece.chosen {
+  outline: 3px solid #6231a2;
+  outline-offset: -2px;
+}
+.piece:disabled {
+  cursor: default;
+  color: #196751;
+  background: #bddad3;
+  box-shadow: inset 1px 1px #706986;
+  font-size: 22px;
+  aspect-ratio: 1.25;
+}
+
+#controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#controls label {
+  display: block;
+  font-weight: bold;
+}
+#controls input {
+  width: 100%;
+  accent-color: #664599;
+  display: block;
+  margin: 8px 0;
+}
+
+#controls output {
+  float: right;
+  font: 13px monospace;
+}
+#controls .meter {
+  height: 5px;
+  background: #918ca7;
+}
+#controls .meter div {
+  height: 100%;
+  background: #7650bc;
+}
+.good {
+  color: #116049;
+}
+
+#quality {
+  background: #27243e;
+  color: #a2f6cb;
+  padding: 11px;
+  font: bold 15px monospace;
+}
+
+#hint {
+  line-height: 1.45;
+  font-size: 13px;
+  margin-bottom: auto;
+}
+
+#commit {
+  font-weight: bold;
+  min-height: 36px;
+}
+#commit:disabled {
+  color: #797487;
+  cursor: default;
+}
+#commit:enabled {
+  background: #b8ead1;
+}
+
+@media (max-width: 700px) {
+  .bench {
+    display: block;
+  }
+  #controls {
+    margin-top: 10px;
+    gap: 7px;
+  }
+  #controls label {
+    font-size: 13px;
+  }
+  #controls input {
+    margin: 3px 0;
+  }
+  #quality {
+    padding: 5px;
+  }
+  #strip {
+    justify-content: center;
+  }
+  .piece {
+    max-width: 72px;
+  }
+}
